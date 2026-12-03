@@ -13,6 +13,7 @@ import {
 } from "@/lib/prompts/extract-cv";
 import { createAdminClient } from "@/utils/supabase/admin";
 import OpenAI from "openai";
+import { EXTRACTION_MODEL, NO_REASONING } from "@/lib/ai-model";
 
 const MAX_CV_BYTES = 10 * 1024 * 1024;
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -182,12 +183,12 @@ export async function POST(request: Request) {
     });
 
     const extractionCompletion = await openai.chat.completions.create({
-      model: "gpt-4.1-nano",
+      model: EXTRACTION_MODEL,
       messages: [
         { role: "system", content: EXTRACT_CV_SYSTEM_PROMPT },
         { role: "user", content: extractCvUserPrompt(cvText) },
       ],
-      temperature: 0,
+      reasoning_effort: NO_REASONING,
       response_format: { type: "json_object" },
     });
 

@@ -12,6 +12,7 @@ import {
 import { createAdminClient } from "@/utils/supabase/admin";
 import { Tables } from "@/database.types";
 import OpenAI from "openai";
+import { EXTRACTION_MODEL, NO_REASONING } from "@/lib/ai-model";
 
 export async function POST(request: Request) {
   // Calls OpenAI without requiring a session: throttle per IP so an
@@ -41,12 +42,12 @@ export async function POST(request: Request) {
     });
 
     const planCompletion = await openai.chat.completions.create({
-      model: "gpt-4.1-mini",
+      model: EXTRACTION_MODEL,
       messages: [
         { role: "system", content: ANALYZE_JOB_OFFER_SYSTEM_PROMPT },
         { role: "user", content: analyzeJobOfferUserPrompt(jobDesc) },
       ],
-      temperature: 0,
+      reasoning_effort: NO_REASONING,
       response_format: { type: "json_object" },
     });
 

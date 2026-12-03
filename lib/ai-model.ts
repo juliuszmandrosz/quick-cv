@@ -9,6 +9,19 @@
 export const CV_GENERATION_MODEL = "gpt-6.1-sol";
 
 /**
+ * Small, cheap model for the extraction routes (CV text and job offer to JSON).
+ * Replaces gpt-4.1-nano (shut down 2026-10-23) and gpt-4.1-mini (2027-01-14).
+ * A reasoning model: no `temperature`, see below.
+ */
+export const EXTRACTION_MODEL = "gpt-6-luna";
+
+/**
+ * Verified against the API: gpt-6-luna accepts reasoning_effort "none" (0
+ * reasoning tokens). Extraction only copies text into JSON, so it needs none.
+ */
+export const NO_REASONING = "none" as const;
+
+/**
  * Do NOT pass `temperature`, `top_p`, `logprobs` or `top_logprobs` to the
  * reasoning models. They reject those fields with a 400 as soon as they are
  * present - they do not merely ignore them. Steer the output through the
